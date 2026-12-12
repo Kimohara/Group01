@@ -1,0 +1,146 @@
+==============================================================================================================
+LIBRARY DATA WAREHOUSE - ETL ERROR LOG (sample)  |  table library_staging.etl_error_log
+Batch 4 | FULL load | 2026-12-11 15:15:01 -> 2026-12-11 15:15:04 | status SUCCESS
+Severity: INFO = fixed automatically | WARN = fixed with an assumption, flagged | REJECT = not loaded, kept in staging for review
+==============================================================================================================
+
+SUMMARY BY RULE
+source_system  rule_code severity  entries
+        BOOKS DQ-DATE-01     INFO        1
+        BOOKS  DQ-DUP-01     INFO      109
+        BOOKS  DQ-DUP-02     INFO       55
+        BOOKS DQ-MISS-01     WARN      276
+        BOOKS DQ-MISS-02     INFO        1
+        BOOKS  DQ-STD-01     INFO       26
+        BOOKS  DQ-STD-03     WARN        6
+        BOOKS  DQ-VAL-02   REJECT       12
+      DIGITAL DQ-DATE-02     INFO        3
+      DIGITAL  DQ-DUP-03     INFO      114
+      DIGITAL DQ-MISS-03     WARN        1
+      DIGITAL  DQ-STD-01     INFO       18
+      DIGITAL  DQ-STD-05     INFO        7
+      DIGITAL  DQ-STD-06     INFO        5
+      DIGITAL DQ-TYPE-01     INFO       13
+      DIGITAL  DQ-VAL-03   REJECT       13
+      DIGITAL  DQ-VAL-04     WARN       13
+        ROOMS DQ-DATE-03     INFO        1
+        ROOMS  DQ-DUP-04     INFO      111
+        ROOMS  DQ-DUP-05     INFO       46
+        ROOMS DQ-MISS-04     INFO        1
+        ROOMS  DQ-STD-07     INFO       36
+        ROOMS  DQ-STD-08     INFO       18
+        ROOMS  DQ-STD-08     WARN        1
+        ROOMS DQ-TYPE-02     INFO      494
+        ROOMS  DQ-VAL-05   REJECT        4
+
+--------------------------------------------------------------------------------------------------------------
+SAMPLE ENTRIES (up to 3 per rule)
+--------------------------------------------------------------------------------------------------------------
+2026-12-11 15:15:04 [INFO  ] BOOKS   DQ-DATE-01 key=-                    CheckoutDate     value=1957 rows                -> Legacy DD/MM/YYYY and 'Mon DD, YYYY' converted to YYYY-MM-DD
+2026-12-11 15:15:04 [INFO  ] BOOKS   DQ-DUP-01  key=1016                 TransactionID    value=1016                     -> Exact duplicate removed
+2026-12-11 15:15:04 [INFO  ] BOOKS   DQ-DUP-01  key=1195                 TransactionID    value=1195                     -> Exact duplicate removed
+2026-12-11 15:15:04 [INFO  ] BOOKS   DQ-DUP-01  key=1277                 TransactionID    value=1277                     -> Exact duplicate removed
+2026-12-11 15:15:04 [INFO  ] BOOKS   DQ-DUP-02  key=10114                TransactionID    value=10114                    -> Logical duplicate (same student, book, date) removed
+2026-12-11 15:15:04 [INFO  ] BOOKS   DQ-DUP-02  key=10115                TransactionID    value=10115                    -> Logical duplicate (same student, book, date) removed
+2026-12-11 15:15:04 [INFO  ] BOOKS   DQ-DUP-02  key=10116                TransactionID    value=10116                    -> Logical duplicate (same student, book, date) removed
+2026-12-11 15:15:04 [WARN  ] BOOKS   DQ-MISS-01 key=1068                 Department       value=CS                       -> Missing department taken from student master
+2026-12-11 15:15:04 [WARN  ] BOOKS   DQ-MISS-01 key=1083                 Department       value=LAW                      -> Missing department taken from student master
+2026-12-11 15:15:04 [WARN  ] BOOKS   DQ-MISS-01 key=1162                 Department       value=CS                       -> Missing department taken from student master
+2026-12-11 15:15:04 [INFO  ] BOOKS   DQ-MISS-02 key=-                    ReturnDate       value=604 NULL                 -> Kept NULL and flagged 'Not returned'
+2026-12-11 15:15:04 [INFO  ] BOOKS   DQ-STD-01  key=-                    Department       value=ART                      -> Standardised to 'Arts & Humanities' (224 rows)
+2026-12-11 15:15:04 [INFO  ] BOOKS   DQ-STD-01  key=-                    Department       value=Arts                     -> Standardised to 'Arts & Humanities' (229 rows)
+2026-12-11 15:15:04 [INFO  ] BOOKS   DQ-STD-01  key=-                    Department       value=BUS                      -> Standardised to 'Business' (199 rows)
+2026-12-11 15:15:04 [WARN  ] BOOKS   DQ-STD-03  key=1466                 BookISBN         value=978-0000000000           -> Invalid ISBN - loan kept, linked to 'Unknown book'
+2026-12-11 15:15:04 [WARN  ] BOOKS   DQ-STD-03  key=2228                 BookISBN         value=978-0000000000           -> Invalid ISBN - loan kept, linked to 'Unknown book'
+2026-12-11 15:15:04 [WARN  ] BOOKS   DQ-STD-03  key=3679                 BookISBN         value=978-0000000000           -> Invalid ISBN - loan kept, linked to 'Unknown book'
+2026-12-11 15:15:04 [REJECT] BOOKS   DQ-VAL-02  key=1716                 ReturnDate       value=2024-02-16               -> Return date before checkout - rejected
+2026-12-11 15:15:04 [REJECT] BOOKS   DQ-VAL-02  key=2291                 ReturnDate       value=2024-03-22               -> Return date before checkout - rejected
+2026-12-11 15:15:04 [REJECT] BOOKS   DQ-VAL-02  key=2583                 ReturnDate       value=2024-04-07               -> Return date before checkout - rejected
+2026-12-11 15:15:04 [INFO  ] DIGITAL DQ-DATE-02 key=Downloads_2024H1     Date             value=%m/%d/%Y                 -> Sheet Downloads_2024H1: converted to YYYY-MM-DD
+2026-12-11 15:15:04 [INFO  ] DIGITAL DQ-DATE-02 key=Downloads_2024H2     Date             value=%Y-%d-%m                 -> Sheet Downloads_2024H2: converted to YYYY-MM-DD
+2026-12-11 15:15:04 [INFO  ] DIGITAL DQ-DATE-02 key=Downloads_2025       Date             value=%b %d, %Y                -> Sheet Downloads_2025: converted to YYYY-MM-DD
+2026-12-11 15:15:04 [INFO  ] DIGITAL DQ-DUP-03  key=Downloads_2024H1:314 *                value=-                        -> Exact duplicate row removed
+2026-12-11 15:15:04 [INFO  ] DIGITAL DQ-DUP-03  key=Downloads_2024H1:333 *                value=-                        -> Exact duplicate row removed
+2026-12-11 15:15:04 [INFO  ] DIGITAL DQ-DUP-03  key=Downloads_2024H1:435 *                value=-                        -> Exact duplicate row removed
+2026-12-11 15:15:04 [WARN  ] DIGITAL DQ-MISS-03 key=-                    Duration_Minutes value=2709 NULL                -> Original kept NULL; estimate = average for the resource type; flagged duration_imputed = 1
+2026-12-11 15:15:04 [INFO  ] DIGITAL DQ-STD-01  key=-                    Faculty          value=Arts                     -> Standardised to 'Arts & Humanities' (151 rows)
+2026-12-11 15:15:04 [INFO  ] DIGITAL DQ-STD-01  key=-                    Faculty          value=Bus.                     -> Standardised to 'Business' (277 rows)
+2026-12-11 15:15:04 [INFO  ] DIGITAL DQ-STD-01  key=-                    Faculty          value=Business Admin           -> Standardised to 'Business' (260 rows)
+2026-12-11 15:15:04 [INFO  ] DIGITAL DQ-STD-05  key=-                    UserType         value=Grad Student             -> Standardised to 'Graduate' (699 rows)
+2026-12-11 15:15:04 [INFO  ] DIGITAL DQ-STD-05  key=-                    UserType         value=Graduate Student         -> Standardised to 'Graduate' (735 rows)
+2026-12-11 15:15:04 [INFO  ] DIGITAL DQ-STD-05  key=-                    UserType         value=Lecturer                 -> Standardised to 'Faculty' (1391 rows)
+2026-12-11 15:15:04 [INFO  ] DIGITAL DQ-STD-06  key=-                    ResourceType     value=EBOOK                    -> Standardised to 'E-book' (1462 rows)
+2026-12-11 15:15:04 [INFO  ] DIGITAL DQ-STD-06  key=-                    ResourceType     value=article                  -> Standardised to 'Article' (1811 rows)
+2026-12-11 15:15:04 [INFO  ] DIGITAL DQ-STD-06  key=-                    ResourceType     value=e-Book                   -> Standardised to 'E-book' (1381 rows)
+2026-12-11 15:15:04 [INFO  ] DIGITAL DQ-TYPE-01 key=Downloads_2024H1:1059 DownloadCount    value=1,268                    -> Commas removed, converted to INT
+2026-12-11 15:15:04 [INFO  ] DIGITAL DQ-TYPE-01 key=Downloads_2024H1:1204 DownloadCount    value=1,260                    -> Commas removed, converted to INT
+2026-12-11 15:15:04 [INFO  ] DIGITAL DQ-TYPE-01 key=Downloads_2024H1:1679 DownloadCount    value=1,297                    -> Commas removed, converted to INT
+2026-12-11 15:15:04 [REJECT] DIGITAL DQ-VAL-03  key=Downloads_2024H1:1552 DownloadCount    value=-                        -> Not a positive number - rejected
+2026-12-11 15:15:04 [REJECT] DIGITAL DQ-VAL-03  key=Downloads_2024H2:451 DownloadCount    value=-                        -> Not a positive number - rejected
+2026-12-11 15:15:04 [REJECT] DIGITAL DQ-VAL-03  key=Downloads_2024H2:1315 DownloadCount    value=-                        -> Not a positive number - rejected
+2026-12-11 15:15:04 [WARN  ] DIGITAL DQ-VAL-04  key=Downloads_2024H1:1059 DownloadCount    value=1,268                    -> Out of normal range (bulk download) - flagged, excluded from totals
+2026-12-11 15:15:04 [WARN  ] DIGITAL DQ-VAL-04  key=Downloads_2024H1:1204 DownloadCount    value=1,260                    -> Out of normal range (bulk download) - flagged, excluded from totals
+2026-12-11 15:15:04 [WARN  ] DIGITAL DQ-VAL-04  key=Downloads_2024H1:1679 DownloadCount    value=1,297                    -> Out of normal range (bulk download) - flagged, excluded from totals
+2026-12-11 15:15:04 [INFO  ] ROOMS   DQ-DATE-03 key=-                    BookingDate      value=text                     -> Converted with STR_TO_DATE-equivalent rules to YYYY-MM-DD
+2026-12-11 15:15:04 [INFO  ] ROOMS   DQ-DUP-04  key=5326                 BookingID        value=5326                     -> Exact duplicate (system error) removed
+2026-12-11 15:15:04 [INFO  ] ROOMS   DQ-DUP-04  key=5367                 BookingID        value=5367                     -> Exact duplicate (system error) removed
+2026-12-11 15:15:04 [INFO  ] ROOMS   DQ-DUP-04  key=5373                 BookingID        value=5373                     -> Exact duplicate (system error) removed
+2026-12-11 15:15:04 [INFO  ] ROOMS   DQ-DUP-05  key=12399                BookingID        value=12399                    -> Near duplicate (same room, date, time block, student) removed
+2026-12-11 15:15:04 [INFO  ] ROOMS   DQ-DUP-05  key=12400                BookingID        value=12400                    -> Near duplicate (same room, date, time block, student) removed
+2026-12-11 15:15:04 [INFO  ] ROOMS   DQ-DUP-05  key=12401                BookingID        value=12401                    -> Near duplicate (same room, date, time block, student) removed
+2026-12-11 15:15:04 [INFO  ] ROOMS   DQ-MISS-04 key=-                    StudentID        value=858 NULL                 -> Walk-in: linked to 'Unknown' student record
+2026-12-11 15:15:04 [INFO  ] ROOMS   DQ-STD-07  key=-                    RoomNumber       value=R-101                    -> Standardised to 'R101' (184 rows)
+2026-12-11 15:15:04 [INFO  ] ROOMS   DQ-STD-07  key=-                    RoomNumber       value=R-102                    -> Standardised to 'R102' (175 rows)
+2026-12-11 15:15:04 [INFO  ] ROOMS   DQ-STD-07  key=-                    RoomNumber       value=R-103                    -> Standardised to 'R103' (121 rows)
+2026-12-11 15:15:04 [INFO  ] ROOMS   DQ-STD-08  key=-                    TimeSlot         value=08:00-10:00              -> Standard block '08-10' (119 rows)
+2026-12-11 15:15:04 [INFO  ] ROOMS   DQ-STD-08  key=-                    TimeSlot         value=10:00-12:00              -> Standard block '10-12' (176 rows)
+2026-12-11 15:15:04 [INFO  ] ROOMS   DQ-STD-08  key=-                    TimeSlot         value=10AM-12PM                -> Standard block '10-12' (566 rows)
+2026-12-11 15:15:04 [WARN  ] ROOMS   DQ-STD-08  key=-                    TimeSlot         value=PM                       -> Standard block 'AFTERNOON' (854 rows)
+2026-12-11 15:15:04 [INFO  ] ROOMS   DQ-TYPE-02 key=5001                 DurationHours    value=2,0                      -> Text converted to DECIMAL
+2026-12-11 15:15:04 [INFO  ] ROOMS   DQ-TYPE-02 key=5053                 DurationHours    value=3.5h                     -> Text converted to DECIMAL
+2026-12-11 15:15:04 [INFO  ] ROOMS   DQ-TYPE-02 key=5063                 DurationHours    value=1.0h                     -> Text converted to DECIMAL
+2026-12-11 15:15:04 [REJECT] ROOMS   DQ-VAL-05  key=6809                 DurationHours    value=abc                      -> Outside 0-12 hours - rejected
+2026-12-11 15:15:04 [REJECT] ROOMS   DQ-VAL-05  key=7271                 DurationHours    value=abc                      -> Outside 0-12 hours - rejected
+2026-12-11 15:15:04 [REJECT] ROOMS   DQ-VAL-05  key=11632                DurationHours    value=abc                      -> Outside 0-12 hours - rejected
+
+--------------------------------------------------------------------------------------------------------------
+ALL REJECTED RECORDS
+--------------------------------------------------------------------------------------------------------------
+[REJECT] BOOKS   DQ-VAL-02  key=1716                 ReturnDate='2024-02-16' -> Return date before checkout - rejected
+[REJECT] BOOKS   DQ-VAL-02  key=2291                 ReturnDate='2024-03-22' -> Return date before checkout - rejected
+[REJECT] BOOKS   DQ-VAL-02  key=2583                 ReturnDate='2024-04-07' -> Return date before checkout - rejected
+[REJECT] BOOKS   DQ-VAL-02  key=5731                 ReturnDate='2024-11-24' -> Return date before checkout - rejected
+[REJECT] BOOKS   DQ-VAL-02  key=5853                 ReturnDate='2024-11-26' -> Return date before checkout - rejected
+[REJECT] BOOKS   DQ-VAL-02  key=6470                 ReturnDate='2025-02-04' -> Return date before checkout - rejected
+[REJECT] BOOKS   DQ-VAL-02  key=6625                 ReturnDate='2025-02-18' -> Return date before checkout - rejected
+[REJECT] BOOKS   DQ-VAL-02  key=7765                 ReturnDate='2025-04-26' -> Return date before checkout - rejected
+[REJECT] BOOKS   DQ-VAL-02  key=8369                 ReturnDate='2025-06-11' -> Return date before checkout - rejected
+[REJECT] BOOKS   DQ-VAL-02  key=8625                 ReturnDate='2025-07-12' -> Return date before checkout - rejected
+[REJECT] BOOKS   DQ-VAL-02  key=8747                 ReturnDate='2025-08-08' -> Return date before checkout - rejected
+[REJECT] BOOKS   DQ-VAL-02  key=9230                 ReturnDate='2025-09-24' -> Return date before checkout - rejected
+[REJECT] DIGITAL DQ-VAL-03  key=Downloads_2024H1:1552 DownloadCount='-' -> Not a positive number - rejected
+[REJECT] DIGITAL DQ-VAL-03  key=Downloads_2024H2:451 DownloadCount='-' -> Not a positive number - rejected
+[REJECT] DIGITAL DQ-VAL-03  key=Downloads_2024H2:1315 DownloadCount='-' -> Not a positive number - rejected
+[REJECT] DIGITAL DQ-VAL-03  key=Downloads_2024H2:2182 DownloadCount='-1' -> Not a positive number - rejected
+[REJECT] DIGITAL DQ-VAL-03  key=Downloads_2024H2:2313 DownloadCount='-1' -> Not a positive number - rejected
+[REJECT] DIGITAL DQ-VAL-03  key=Downloads_2024H2:2447 DownloadCount='-1' -> Not a positive number - rejected
+[REJECT] DIGITAL DQ-VAL-03  key=Downloads_2025:512   DownloadCount='-1' -> Not a positive number - rejected
+[REJECT] DIGITAL DQ-VAL-03  key=Downloads_2025:1318  DownloadCount='-' -> Not a positive number - rejected
+[REJECT] DIGITAL DQ-VAL-03  key=Downloads_2025:1685  DownloadCount='-1' -> Not a positive number - rejected
+[REJECT] DIGITAL DQ-VAL-03  key=Downloads_2025:2474  DownloadCount='-1' -> Not a positive number - rejected
+[REJECT] DIGITAL DQ-VAL-03  key=Downloads_2025:5347  DownloadCount='-1' -> Not a positive number - rejected
+[REJECT] DIGITAL DQ-VAL-03  key=Downloads_2025:5557  DownloadCount='-' -> Not a positive number - rejected
+[REJECT] DIGITAL DQ-VAL-03  key=Downloads_2025:6036  DownloadCount='-1' -> Not a positive number - rejected
+[REJECT] ROOMS   DQ-VAL-05  key=6809                 DurationHours='abc' -> Outside 0-12 hours - rejected
+[REJECT] ROOMS   DQ-VAL-05  key=7271                 DurationHours='abc' -> Outside 0-12 hours - rejected
+[REJECT] ROOMS   DQ-VAL-05  key=11632                DurationHours='abc' -> Outside 0-12 hours - rejected
+[REJECT] ROOMS   DQ-VAL-05  key=11923                DurationHours='abc' -> Outside 0-12 hours - rejected
+
+--------------------------------------------------------------------------------------------------------------
+ERROR HANDLING PROCEDURE
+--------------------------------------------------------------------------------------------------------------
+1. Bad record : fixed (INFO/WARN) or rejected (REJECT) and written here with its source key. The load continues.
+2. Bad file   : if more than 1% of the rows are rejected the batch stops before loading anything.
+3. Bad batch  : the load runs in one transaction. Any error = ROLLBACK, batch status FAILED, previous data stays available.
+4. Review     : the data steward checks REJECT rows every morning, corrects them in the source system,
+                and they are picked up by the next incremental load.
