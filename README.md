@@ -351,7 +351,7 @@ The **Active view** line under the filters spells out the current operation, for
 | OLAP guide | everyone | the five operations, how to do each one here, and what moves together |
 
 **Admin extras: Audit & health page, alert bell, roles**
-- **What can each role see?** link on the sign-in page (also "Roles & permissions" in the profile menu): the three roles (admin, analyst, department head), their accounts, what each can and cannot do, and how the database enforces it.
+- **Sign-in page:** only the username and password form (no demo accounts shown). After signing in, **My access** in the profile menu shows what your role allows.
 - **Audit & health** (admin only, sidebar → Admin): overall status; row counts compared with the previous refresh; reconciliation checks; book loans at each refresh (a chart that shows a drop and the recovery); loans per department now vs before; ETL batches; backups; the audit log with action filters and search; and every data-changing statement from the server's query log (DELETE / UPDATE / DROP / GRANT, from any account, root included). Manual deletes are marked red.
 - **Alert bell** in the top bar (admin only) with a red count, a red dot on "Audit & health", and a **banner** on every page when something is wrong:
 

@@ -1011,7 +1011,6 @@ function init() {
   $('#sbToggle').onclick = () => { if (window.innerWidth >= 1200) document.body.classList.toggle('sb-mini'); else document.body.classList.toggle('sb-open'); setTimeout(() => Object.values(charts).forEach(c => c.resize()), 220); };
   $('#sbBackdrop').onclick = () => document.body.classList.remove('sb-open');
   $('#togglePw').onclick = () => { const p = $('#p'), show = p.type === 'password'; p.type = show ? 'text' : 'password'; $('#togglePw i').className = show ? 'bi bi-eye-slash' : 'bi bi-eye'; };
-  document.querySelectorAll('.demo-acc').forEach(b => b.onclick = () => { $('#u').value = b.dataset.u; $('#p').value = b.dataset.p; $('#loginErr').textContent = ''; });
   $('#loginForm').onsubmit = async e => {
     e.preventDefault();
     const u = $('#u').value.trim(), acc = D.users[u];
